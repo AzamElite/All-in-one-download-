@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Video Downloader | UAE Edition</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f4c75 0%, #3282b8 100%);
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            width: 95%;
+            max-width: 550px;
+            padding: 35px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #1e3c72);
+        }
+
+        .header {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo i {
+            font-size: 32px;
+            color: #fff;
+        }
+
+        h1 {
+            color: #1e3c72;
+            margin-bottom: 8px;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #5c6b7e;
+            font-size: 17px;
+            line-height: 1.6;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .input-group {
+            display: flex;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .input-group:hover {
+            transform: translateY(-3px);
+        }
+
+        #linkInput {
+            flex-grow: 1;
+            padding: 18px 25px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            background: #f8f9fa;
+            width: 80%;
+            color: #2c3e50;
+        }
+
+        #linkInput::placeholder {
+            color: #95a5a6;
+        }
+
+        #pasteButton {
+            padding: 18px;
+            border: none;
+            background: #3282b8;
+            color: white;
+            cursor: pointer;
+            width: 20%;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        #pasteButton:hover {
+            background: #0f4c75;
+        }
+
+        .quality-group {
+            margin-bottom: 25px;
+            text-align: left;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .quality-label {
+            display: block;
+            margin-bottom: 12px;
+            color: #1e3c72;
+            font-weight: 600;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #qualitySelect {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e0e7ff;
+            border-radius: 12px;
+            background: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+            color: #2c3e50;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        #qualitySelect:focus {
+            border-color: #4ecdc4;
+        }
+
+        #downloadButton {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(30, 60, 114, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #downloadButton::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        #downloadButton:hover::before {
+            left: 100%;
+        }
+
+        #downloadButton:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(30, 60, 114, 0.6);
+        }
+
+        #downloadButton:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 18px 15px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #e0e7ff;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-card i {
+            font-size: 28px;
+            color: #1e3c72;
+            margin-bottom: 12px;
+        }
+
+        .feature-card h3 {
+            color: #1e3c72;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .feature-card p {
+            color: #5c6b7e;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .notification {
+            position: fixed;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 18px 35px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 500;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: none;
+            font-size: 16px;
+            backdrop-filter: blur(10px);
+            background: rgba(30, 60, 114, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .spinner {
+            display: none;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .watermark {
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            color: rgba(30, 60, 114, 0.1);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px 20px;
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+            
+            .subtitle {
+                font-size: 16px;
+            }
+            
+            #linkInput, #pasteButton {
+                padding: 16px;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-cloud-download-alt"></i>
+            </div>
+            <h1>Premium Video Downloader</h1>
+            <p class="subtitle">Download videos from any social media platform in your preferred quality</p>
+        </div>
+
+        <div class="input-group">
+            <input type="url" id="linkInput" placeholder="Paste video link here..." autocomplete="off">
+            <button id="pasteButton"><i class="fas fa-paste"></i></button>
+        </div>
+
+        <div class="quality-group">
+            <label class="quality-label" for="qualitySelect">
+                <i class="fas fa-film"></i> Select Video Quality:
+            </label>
+            <select id="qualitySelect">
+                <option value="1080p">1080p (Full HD - Highest Quality)</option>
+                <option value="720p" selected>720p (HD - Recommended)</option>
+                <option value="480p">480p (SD - Balanced Quality)</option>
+                <option value="360p">360p (Low - Fast Download)</option>
+            </select>
+        </div>
+
+        <button id="downloadButton">
+            <span id="downloadText">Download Video</span>
+            <div class="spinner" id="spinner"></div>
+        </button>
+
+        <div class="features">
+            <div class="feature-card">
+                <i class="fas fa-bolt"></i>
+                <h3>Ultra-Fast Download</h3>
+                <p>Optimized servers in UAE for blazing fast downloads</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Safe & Secure</h3>
+                <p>No data collection. Your privacy is protected</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-video"></i>
+                <h3>All Platforms</h3>
+                <p>Supports YouTube, Instagram, Twitter, and more</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-infinity"></i>
+                <h3>Unlimited Usage</h3>
+                <p>No limits on downloads or file sizes</p>
+            </div>
+        </div>
+        
+        <div class="watermark">DESIGNED FOR UAE USERS</div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const linkInput = document.getElementById('linkInput');
+            const pasteButton = document.getElementById('pasteButton');
+            const downloadButton = document.getElementById('downloadButton');
+            const qualitySelect = document.getElementById('qualitySelect');
+            const notification = document.getElementById('notification');
+            const spinner = document.getElementById('spinner');
+            const downloadText = document.getElementById('downloadText');
+
+            // Paste button functionality
+            pasteButton.addEventListener('click', async () => {
+                try {
+                    const text = await navigator.clipboard.readText();
+                    if (text) {
+                        linkInput.value = text;
+                        showNotification('Link pasted successfully!', 3000);
+                    }
+                } catch (err) {
+                    showNotification('Failed to access clipboard. Please paste manually.', 4000);
+                }
+            });
+
+            // Download button functionality
+            downloadButton.addEventListener('click', async () => {
+                const videoLink = linkInput.value.trim();
+                const quality = qualitySelect.value;
+                
+                if (!videoLink) {
+                    showNotification('Please enter a valid video URL', 3000);
+                    linkInput.focus();
+                    return;
+                }
+                
+                if (!isValidUrl(videoLink)) {
+                    showNotification('Please enter a valid URL', 3000);
+                    return;
+                }
+                
+                // Show loading state
+                downloadButton.disabled = true;
+                downloadText.textContent = 'Processing...';
+                spinner.style.display = 'block';
+                
+                // Simulate processing time
+                setTimeout(() => {
+                    // Simulate success
+                    downloadButton.disabled = false;
+                    downloadText.textContent = 'Download Video';
+                    spinner.style.display = 'none';
+                    
+                    showNotification(`Downloading video (${quality}) started!`, 3000);
+                    
+                    // Simulate file download
+                    simulateFileDownload(videoLink, quality);
+                }, 2500);
+            });
+
+            // Simulate file download
+            function simulateFileDownload(link, quality) {
+                const a = document.createElement('a');
+                a.href = 'javascript:void(0)';
+                a.download = `video-${Date.now()}.mp4`;
+                a.style.display = 'none';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            }
+
+            // Show notification function
+            function showNotification(message, duration) {
+                notification.textContent = message;
+                notification.style.display = 'block';
+                
+                setTimeout(() => {
+                    notification.style.display = 'none';
+                }, duration);
+            }
+
+            // Validate URL
+            function isValidUrl(string) {
+                try {
+                    new URL(string);
+                    return true;
+                } catch (_) {
+                    return false;
+                }
+            }
+
+            // Focus input on page load
+            linkInput.focus();
+            
+            // Add animation to input after page load
+            setTimeout(() => {
+                linkInput.placeholder = "Paste YouTube, Instagram, or Twitter link...";
+                document.querySelector('.input-group').style.transform = "scale(1.02)";
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
